@@ -1,20 +1,27 @@
 ---
 import { ui, type Lang } from '../data/i18n';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props {
+  lang: Lang;
+  /** Per le pagine diverse dalla home; senza, si usano titolo e descrizione della home. */
+  title?: string;
+  description?: string;
+  alternates?: { it: string; en: string };
+}
+const { lang, title, description, alternates } = Astro.props;
 const t = ui[lang];
 const site = Astro.site!.origin;
+const alt = alternates ?? { it: '/', en: '/en/' };
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{t.title}</title>
-    <meta name="description" content={t.description} />
-    <link rel="alternate" hreflang="it" href={`${site}/`} />
-    <link rel="alternate" hreflang="en" href={`${site}/en/`} />
+    <title>{title ?? t.title}</title>
+    <meta name="description" content={description ?? t.description} />
+    <link rel="alternate" hreflang="it" href={`${site}${alt.it}`} />
+    <link rel="alternate" hreflang="en" href={`${site}${alt.en}`} />
     <link rel="icon" href="/img/avatar.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

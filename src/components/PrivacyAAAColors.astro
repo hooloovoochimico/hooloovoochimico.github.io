@@ -1,0 +1,206 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../data/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const mail = 'mor.angelo.mor@gmail.com';
+
+const alternates = { it: '/aaacolors/privacy/', en: '/en/aaacolors/privacy/' };
+
+const c = {
+  it: {
+    title: 'AAAColors – Informativa sulla privacy',
+    description: "Come l'app AAAColors tratta i dati: nessun account, nessun dato personale, solo statistiche anonime.",
+    back: 'angelomoroni.com',
+    other: { href: alternates.en, label: 'English' },
+    heading: 'Informativa sulla privacy di AAAColors',
+    updated: 'Ultimo aggiornamento: 21 dicembre 2026',
+    sections: [
+      {
+        h: 'In breve',
+        html: `<ul>
+          <li>AAAColors non richiede account né registrazione.</li>
+          <li>Non raccoglie nome, email, numero di telefono, posizione, contatti, foto o identificativi del dispositivo.</li>
+          <li>Raccoglie solo statistiche d'uso anonime, per capire come migliorare il gioco.</li>
+          <li>Non contiene pubblicità e non vende né cede dati a nessuno.</li>
+        </ul>`,
+      },
+      {
+        h: 'Chi è il titolare',
+        html: `<p>L'app AAAColors (<code>com.hooloovoochimico.aaacolors</code>) è sviluppata e gestita da Angelo Moroni,
+          contattabile all'indirizzo <a href="mailto:${mail}">${mail}</a>.</p>`,
+      },
+      {
+        h: "Statistiche d'uso anonime",
+        html: `<p>Per sapere come viene usato il gioco (per esempio fin dove arrivano i giocatori o se il tempo è troppo poco)
+          l'app invia eventi anonimi ad <a href="https://aptabase.com" rel="noopener">Aptabase</a>, un servizio di analisi
+          con server in Germania (Unione Europea).</p>
+          <p>Gli eventi riguardano solo l'uso del gioco: apertura dell'app, inizio e fine di una partita (con il livello
+          raggiunto in fasce, il motivo della fine e la durata in fasce), la grafica in uso, l'attivazione della vibrazione e
+          il tocco su «Condividi». Con ogni evento vengono inviati anche la versione dell'app, la versione di Android, il modello
+          del telefono, la lingua e un codice di sessione casuale che cambia dopo un'ora di inattività.</p>
+          <p>Non vengono usati cookie né identificativi del dispositivo o pubblicitari. Secondo Aptabase, l'indirizzo IP serve
+          solo a ricavare il paese e non viene salvato, e i dati di analisi sono conservati fino a 5 anni. Questi dati non
+          permettono di risalire a una persona.</p>`,
+      },
+      {
+        h: 'Dati salvati sul telefono',
+        html: `<p>Record, numero di partite giocate, impostazioni (vibrazione, grafica) e data del primo avvio restano solo sul
+          tuo telefono. Non vengono inviati a nessuno e si cancellano disinstallando l'app o cancellandone i dati.</p>`,
+      },
+      {
+        h: 'Condivisione del risultato',
+        html: `<p>Quando tocchi «Condividi», l'app crea sul telefono un'immagine con il tuo risultato e la passa all'app che
+          scegli tu (per esempio WhatsApp o Telegram). L'immagine non passa dai nostri server: da quel momento vale
+          l'informativa dell'app che hai scelto.</p>`,
+      },
+      {
+        h: 'Permessi',
+        html: `<ul>
+          <li><strong>Internet</strong>: solo per inviare le statistiche anonime.</li>
+          <li><strong>Vibrazione</strong>: per il feedback alle risposte; si può spegnere dalle impostazioni del gioco.</li>
+        </ul>`,
+      },
+      {
+        h: 'Base giuridica',
+        html: `<p>Le statistiche anonime servono a mantenere e migliorare il gioco: il trattamento si basa sul legittimo
+          interesse del titolare (art. 6, par. 1, lett. f del Regolamento UE 2016/679, GDPR).</p>`,
+      },
+      {
+        h: 'Bambini',
+        html: `<p>AAAColors è adatto a tutti. Non raccoglie consapevolmente dati personali di nessuno, bambini compresi.</p>`,
+      },
+      {
+        h: 'I tuoi diritti',
+        html: `<p>Puoi chiedere informazioni sui dati, la loro cancellazione o fare opposizione scrivendo a
+          <a href="mailto:${mail}">${mail}</a>. Poiché le statistiche sono anonime, di solito non è possibile collegarle a te.
+          Hai anche il diritto di presentare reclamo al Garante per la protezione dei dati personali
+          (<a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>).</p>`,
+      },
+      {
+        h: 'Modifiche',
+        html: `<p>Se l'app cambierà il modo di trattare i dati, questa pagina verrà aggiornata e la data in alto cambierà.</p>`,
+      },
+    ],
+  },
+  en: {
+    title: 'AAAColors – Privacy Policy',
+    description: 'How the AAAColors app handles data: no account, no personal data, only anonymous statistics.',
+    back: 'angelomoroni.com',
+    other: { href: alternates.it, label: 'Italiano' },
+    heading: 'AAAColors Privacy Policy',
+    updated: 'Last updated: December 21, 2026',
+    sections: [
+      {
+        h: 'In short',
+        html: `<ul>
+          <li>AAAColors does not require an account or sign-up.</li>
+          <li>It does not collect your name, email, phone number, location, contacts, photos or device identifiers.</li>
+          <li>It only collects anonymous usage statistics, to understand how to improve the game.</li>
+          <li>It contains no ads and does not sell or share data with anyone.</li>
+        </ul>`,
+      },
+      {
+        h: 'Who is responsible',
+        html: `<p>The AAAColors app (<code>com.hooloovoochimico.aaacolors</code>) is developed and run by Angelo Moroni,
+          who can be reached at <a href="mailto:${mail}">${mail}</a>.</p>`,
+      },
+      {
+        h: 'Anonymous usage statistics',
+        html: `<p>To understand how the game is played (for example how far players get, or whether the time is too short)
+          the app sends anonymous events to <a href="https://aptabase.com" rel="noopener">Aptabase</a>, an analytics service
+          with servers in Germany (European Union).</p>
+          <p>The events only concern gameplay: opening the app, starting and ending a game (with the level reached in ranges,
+          why the game ended and its duration in ranges), the visual style in use, turning vibration on or off, and tapping
+          "Share". Each event also includes the app version, Android version, phone model, language and a random session code
+          that changes after one hour of inactivity.</p>
+          <p>No cookies, device identifiers or advertising identifiers are used. According to Aptabase, the IP address is only
+          used to work out the country and is not stored, and analytics data is kept for up to 5 years. This data cannot be
+          used to identify a person.</p>`,
+      },
+      {
+        h: 'Data stored on your phone',
+        html: `<p>Your best score, number of games played, settings (vibration, visual style) and the date of first launch stay
+          on your phone only. They are not sent anywhere and are deleted when you uninstall the app or clear its data.</p>`,
+      },
+      {
+        h: 'Sharing your result',
+        html: `<p>When you tap "Share", the app creates an image of your result on your phone and hands it to the app you choose
+          (for example WhatsApp or Telegram). The image does not go through our servers: from then on, the privacy policy of the
+          app you chose applies.</p>`,
+      },
+      {
+        h: 'Permissions',
+        html: `<ul>
+          <li><strong>Internet</strong>: only to send the anonymous statistics.</li>
+          <li><strong>Vibration</strong>: for answer feedback; it can be turned off in the game settings.</li>
+        </ul>`,
+      },
+      {
+        h: 'Legal basis',
+        html: `<p>The anonymous statistics are used to maintain and improve the game, on the basis of the developer's legitimate
+          interest (Art. 6(1)(f) of Regulation (EU) 2016/679, GDPR).</p>`,
+      },
+      {
+        h: 'Children',
+        html: `<p>AAAColors is suitable for everyone. It does not knowingly collect personal data from anyone, including
+          children.</p>`,
+      },
+      {
+        h: 'Your rights',
+        html: `<p>You can ask about your data, request its deletion or object by writing to <a href="mailto:${mail}">${mail}</a>.
+          Since the statistics are anonymous, they usually cannot be linked to you. You also have the right to lodge a complaint
+          with your data protection authority (in Italy, the
+          <a href="https://www.garanteprivacy.it" rel="noopener">Garante per la protezione dei dati personali</a>).</p>`,
+      },
+      {
+        h: 'Changes',
+        html: `<p>If the app changes the way it handles data, this page will be updated and the date at the top will change.</p>`,
+      },
+    ],
+  },
+}[lang];
+---
+<Base lang={lang} title={c.title} description={c.description} alternates={alternates}>
+  <main class="privacy">
+    <nav>
+      <a href={lang === 'it' ? '/' : '/en/'}>← {c.back}</a>
+      <a href={c.other.href} hreflang={lang === 'it' ? 'en' : 'it'}>{c.other.label}</a>
+    </nav>
+    <article>
+      <h1>{c.heading}</h1>
+      <p class="updated">{c.updated}</p>
+      {c.sections.map((s) => (
+        <section>
+          <h2>{s.h}</h2>
+          <Fragment set:html={s.html} />
+        </section>
+      ))}
+    </article>
+  </main>
+</Base>
+
+<style>
+  .privacy { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  nav { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 20px; font-size: 0.95rem; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--text); }
+  article {
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    padding: 40px 36px;
+  }
+  h1 { font-family: var(--display); font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.15; margin: 0 0 8px; }
+  .updated { color: var(--muted); margin: 0 0 24px; font-size: 0.95rem; }
+  h2 { font-family: var(--display); font-weight: 500; font-size: 1.1rem; margin: 28px 0 8px; }
+  article :global(p) { margin: 0 0 12px; }
+  article :global(ul) { margin: 0 0 12px; padding-left: 1.2em; }
+  article :global(li) { margin-bottom: 6px; }
+  article :global(a) { text-underline-offset: 3px; }
+  @media (max-width: 640px) {
+    article { padding: 28px 20px; border-radius: 18px; }
+  }
+</style>
