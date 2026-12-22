@@ -6,6 +6,7 @@ export interface Project {
   name: string;
   repo?: string;
   live?: string;
+  site?: string;
   store?: string;
   image?: string;
   tags: string[];
@@ -23,6 +24,17 @@ export const projects: Project[] = [
     summary: {
       en: 'An Android app to read, fill in, sign and share PDFs, live on Google Play. Built with a team of AI coding agents (Claude Code): spec, task waves, parallel branches and AI review, with me as architect and reviewer.',
       it: "App Android per leggere, compilare, firmare e condividere PDF, pubblicata su Google Play. Costruita con un team di agenti AI (Claude Code): specifiche, task a ondate, branch in parallelo e revisione automatica, con me nel ruolo di architetto e revisore.",
+    },
+  },
+  {
+    name: 'Portale Geometra',
+    tone: 'yellow',
+    site: 'https://portalegeometra.it/',
+    image: '/img/portale-geometra.jpg',
+    tags: ['TypeScript', 'React', 'Node.js', 'Supabase', 'Claude API'],
+    summary: {
+      en: 'A client portal for Italian surveyors, already on trial in a working studio: clients follow their case, upload the documents requested and get email updates instead of scattered WhatsApp messages. Quotes in PDF, and optional AI that only sees anonymized data.',
+      it: "Portale clienti per geometri, già in prova nel lavoro quotidiano di uno studio: il cliente segue la pratica, carica i documenti richiesti e riceve avvisi via email, al posto dei messaggi sparsi su WhatsApp. Preventivi in PDF e AI facoltativa, che vede solo dati anonimizzati.",
     },
   },
   {
@@ -45,6 +57,17 @@ export const projects: Project[] = [
     summary: {
       en: 'An Android home screen reimagined as a terminal, on Google Play. Type `chrome` to launch an app, `ls` to browse files, `/battery` for your charge. Themes and bash-style aliases in a `.terminarc` file.',
       it: 'La home di Android trasformata in un terminale, su Google Play. Scrivi `chrome` per aprire un\'app, `ls` per sfogliare i file, `/battery` per la carica. Temi e alias in stile bash in un file `.terminarc`.',
+    },
+  },
+  {
+    name: 'AAAColors',
+    tone: 'violet',
+    store: 'https://play.google.com/store/apps/details?id=com.hooloovoochimico.aaacolors',
+    image: '/img/aaacolors.png',
+    tags: ['Kotlin', 'Jetpack Compose', 'Android', 'Game dev'],
+    summary: {
+      en: 'A quick color game on Google Play: one color, three almost identical options, less time at every step. My 2015 game, rewritten from scratch in Kotlin and Compose, in six languages.',
+      it: 'Un gioco di colori veloce, su Google Play: un colore, tre alternative quasi identiche e sempre meno tempo. Il mio gioco del 2015, riscritto da zero in Kotlin e Compose, in sei lingue.',
     },
   },
   {
